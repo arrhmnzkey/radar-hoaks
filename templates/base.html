@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block judul %}CekHoaks Radar{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- Kerangka halaman dalam (cek, dashboard, chatbot, tentang). Halaman baru cukup mewarisi file ini -->
+  <header class="atas bergulir">
+    <a class="merek" href="/">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 12 L19 5" stroke="var(--stempel)" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      CekHoaks Radar
+    </a>
+    <nav>
+      <a href="/cek" {% if request.endpoint == 'cek' %}aria-current="page"{% endif %}>Cek klaim</a>
+      <a href="/dashboard" {% if request.endpoint == 'dashboard' %}aria-current="page"{% endif %}>Dashboard</a>
+      <a href="/chatbot" {% if request.endpoint == 'chatbot' %}aria-current="page"{% endif %}>Chatbot</a>
+      <a href="/tentang" {% if request.endpoint == 'tentang' %}aria-current="page"{% endif %}>Tentang</a>
+    </nav>
+  </header>
+
+  <main>{% block isi %}{% endblock %}</main>
+
+  <footer class="kaki">
+    <p>CekHoaks Radar tidak menilai benar atau salah sendiri. Label dan klarifikasi dikutip dari
+      <a href="https://turnbackhoax.id" target="_blank" rel="noopener">TurnBackHoax</a>. Pesan yang tidak ditemukan belum tentu benar.</p>
+    <p>Proyek mata kuliah Aplikasi Web, M. Arrizal Rahman Adi Laksono, Universitas Negeri Yogyakarta.</p>
+  </footer>
+  {% block skrip %}{% endblock %}
+</body>
+</html>

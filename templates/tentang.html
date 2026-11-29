@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block judul %}Tentang - CekHoaks Radar{% endblock %}
+{% block isi %}
+<section class="halaman">
+  <h1>Tentang</h1>
+  <p class="lead">CekHoaks Radar mencocokkan pesan dengan klarifikasi yang sudah dipublikasikan TurnBackHoax.</p>
+
+  <h2>Data yang dipakai</h2>
+  <p>{{ s.total }} klarifikasi dikumpulkan lewat scraping dari turnbackhoax.id, lalu dirapikan dan diberi kategori serta kata kunci.</p>
+
+  <h2>Cara mencocokkan</h2>
+  <p>Pesanmu dibandingkan dengan tiap klarifikasi memakai skor kemiripan kata (cosine similarity) dan kecocokan kata kunci. Skor yang terlalu rendah tidak ditampilkan.</p>
+
+  <h2>Batasan</h2>
+  <p>Aplikasi ini tidak menilai benar atau salah sendiri. Label berasal dari TurnBackHoax. Pesan yang tidak ditemukan belum tentu benar, bisa jadi hanya belum pernah diklarifikasi.</p>
+</section>
+{% endblock %}

@@ -1,6 +1,27 @@
-% extends "base.html" %}
+{% extends "base.html" %}
 {% block judul %}Cek klaim - CekHoaks Radar{% endblock %}
 {% block isi %}
 <section class="halaman">
   <h1>Cek klaim</h1>
   <p class="lead">Tempel pesan yang kamu terima. Kami mencarinya di klarifikasi TurnBackHoax.</p>
+
+  <form id="cek-form">
+    <div class="gelembung">
+      <span class="teruskan">Diteruskan</span>
+      <label for="klaim" class="sr">Pesan atau klaim yang ingin dicek</label>
+      <textarea id="klaim" maxlength="500" rows="3" required placeholder="Tempel pesan yang kamu terima di sini"></textarea>
+      <button type="submit">Cek klaim</button>
+    </div>
+  </form>
+
+  {% if s.contoh %}
+  <div class="contoh">
+    <span>Coba salah satu:</span>
+    {% for teks in s.contoh %}<button type="button" class="chip" data-klaim="{{ teks }}">{{ teks }}</button>{% endfor %}
+  </div>
+  {% endif %}
+
+  <section id="hasil" aria-live="polite"></section>
+</section>
+{% endblock %}
+{% block skrip %}<script src="{{ url_for('static', filename='js/cek.js') }}"></script>{% endblock %}
