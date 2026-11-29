@@ -115,11 +115,11 @@ def parse_halaman(html: str, page_url: str) -> list[dict]:
 
     return items
 
-def scrape_turnbackhoax(start_page: int = 1, end_page: int = 3, delay: float = 1.0) -> list[dict]:
+def scrape_turnbackhoax(start_page: int = 1, maks_page: int = 50, delay: float = 1.0) -> list[dict]:
     semua_data: list[dict] = []
     seen_urls: set[str] = set()
 
-    for page in range(start_page, end_page + 1):
+    for page in range(start_page, maks_page + 1):
         url = f"{BASE_URL}?category=all&page={page}"
         html = ambil_html(url)
         records = parse_halaman(html, url)
@@ -132,8 +132,9 @@ def scrape_turnbackhoax(start_page: int = 1, end_page: int = 3, delay: float = 1
                 baru += 1
 
         print(f"Halaman {page}: ditemukan {len(records)} artikel ({baru} unik baru)")
-        if page < end_page:
-            time.sleep(delay)
+        if baru == 0:                     # halaman kosong atau berulang, berarti sudah habis
+            break
+        time.sleep(delay)
 
     return semua_data
 
@@ -145,5 +146,5 @@ def simpan_csv(records: list[dict], out_path=OUT_CSV) -> None:
     print(f"Tersimpan {len(df)} baris ke {out_path}")
 
 if __name__ == "__main__":
-    data = scrape_turnbackhoax(start_page=1, end_page=3, delay=1.0)
+    data = scrape_turnbackhoax(start_page=1, maks_page=50, delay=1.0)
     simpan_csv(data)
