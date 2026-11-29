@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block judul %}Dashboard - CekHoaks Radar{% endblock %}
+{% block isi %}
+    <section class="dash-atas">
+      <h1>Dashboard hoaks</h1>
+      <p class="lead">Klik batang, label, bulan, atau kata kunci mana saja. Semua grafik dan daftar ikut menyesuaikan.</p>
+    </section>
+
+    <!-- Ringkasan: angka besar mengikuti filter yang aktif -->
+    <section class="ringkasan" aria-live="polite">
+      <p class="angka-dash"><b id="jumlah">0</b> <span id="dari"></span></p>
+      <div id="aktif" class="aktif"></div>
+      <button type="button" id="reset" class="reset" hidden>Hapus semua filter</button>
+    </section>
+
+    <div class="papan">
+      <section class="panel">
+        <h2>Putusan TurnBackHoax</h2>
+        <div id="label"></div>
+      </section>
+      <section class="panel">
+        <h2>Topik</h2>
+        <div id="kategori"></div>
+      </section>
+      <section class="panel lebar" id="panel-tren">
+        <h2>Klarifikasi dari waktu ke waktu</h2>
+        <p class="kecil" id="tren-info"></p>
+        <div id="tren"></div>
+      </section>
+      <section class="panel lebar">
+        <h2>Kata yang sering muncul</h2>
+        <div id="kata" class="awan"></div>
+      </section>
+    </div>
+
+    <section class="daftar-wrap">
+      <div class="daftar-kepala">
+        <h2>Daftar klarifikasi</h2>
+        <label class="sr" for="cari">Cari judul atau kata kunci</label>
+        <input id="cari" type="search" placeholder="Cari judul atau kata kunci" autocomplete="off">
+      </div>
+      <div id="daftar"></div>
+      <button type="button" id="lagi" class="lagi" hidden>Tampilkan lebih banyak</button>
+    </section>
+
+    <div id="tip" class="tip" role="tooltip" hidden></div>
+{% endblock %}
+{% block skrip %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}
