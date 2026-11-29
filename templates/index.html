@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CekHoaks Radar</title>
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- Navigasi: menempel di atas dan mendapat bayangan saat halaman di-scroll -->
+  <header class="atas" id="atas">
+    <a class="merek" href="/">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 12 L19 5" stroke="var(--stempel)" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      CekHoaks Radar
+    </a>
+    <nav>
+      <a href="/dashboard">Dashboard</a>
+      <a href="#fitur">Fitur</a>
+      <a href="#cara-kerja">Cara kerja</a>
+      <a href="#tips">Tips</a>
+      <a class="tombol-kecil" href="/cek">Cek klaim</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Sambutan: judul naik per kata, gelembung pesan bergeser pelan saat di-scroll -->
+    <section class="hero">
+      <div class="hero-teks">
+        <p class="sapa">Halo, selamat datang</p>
+        <h1 class="pecah">Sebelum kamu teruskan, cek dulu di sini.</h1>
+        <p class="lead">CekHoaks Radar mencocokkan pesan yang kamu terima dengan klarifikasi dari TurnBackHoax, lengkap dengan sumbernya.</p>
+        <div class="aksi">
+          <a class="tombol" href="/cek">Cek klaim sekarang</a>
+          <a class="tombol putih" href="#fitur">Lihat fitur</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="bubble masuk" data-laju="-0.06">
+          <span class="teruskan">Diteruskan</span>
+          Vaksin bikin mandul, bener gak? Sebarkan ke grup keluarga!
+        </div>
+        <div class="bubble balas" data-laju="0.05">
+          <span class="cap-mini">Salah</span>
+          Klarifikasi ditemukan di TurnBackHoax. Kemiripan 92%.
+        </div>
+        <div class="bubble masuk kecil" data-laju="-0.1">Oke, jangan disebar dulu ya</div>
+      </div>
+      <a class="gulir" href="#fitur" aria-label="Gulir ke bawah"><span></span></a>
+    </section>
+
+    <!-- 2. Tiga pilihan fitur: muncul bergantian saat di-scroll -->
+    <section id="fitur" class="bagian">
+      <h2 class="pecah">Mau mulai dari mana?</h2>
+      <p class="lead reveal" style="--i:1">Pilih cara yang paling nyaman buat kamu.</p>
+      <div class="kartu-fitur">
+        <a class="fitur reveal" style="--i:2" href="/cek">
+          <span class="ikon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></span>
+          <h3>Cek klaim</h3>
+          <p>Tempel pesan, dapatkan klarifikasi yang paling mirip beserta skor dan tautan sumbernya.</p>
+          <span class="panah">Mulai cek</span>
+        </a>
+        <a class="fitur reveal" style="--i:3" href="/chatbot">
+          <span class="ikon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
+          <h3>Chatbot</h3>
+          <p>Tanya santai, misalnya "apa hoaks terbanyak bulan ini?" atau kirim klaim langsung lewat obrolan.</p>
+          <span class="panah">Mulai ngobrol</span>
+        </a>
+        <a class="fitur reveal" style="--i:4" href="/tentang">
+          <span class="ikon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span>
+          <h3>Tentang</h3>
+          <p>Kenali sumber data, cara kerja pencocokan, dan batasan aplikasi ini.</p>
+          <span class="panah">Baca selengkapnya</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. Kalimat yang menyala kata demi kata mengikuti scroll (bagian menempel di layar).
+         Kata yang diapit tanda bintang akan menyala merah -->
+    <section class="sorot" id="sorot">
+      <div class="sorot-dalam">
+        <p class="sorot-teks">Setiap hari ada pesan berantai masuk ke grup keluarga kita. Isinya terdengar meyakinkan, padahal banyak yang sudah dibantah. *Hoaks* menyebar karena kita *meneruskan* tanpa memeriksa. Cukup satu menit untuk *mengecek* sebelum *membagikan*.</p>
+      </div>
+    </section>
+
+    <!-- 4. Pita teks besar yang bergeser ke kiri dan kanan saat di-scroll -->
+    <div class="pita" aria-hidden="true">
+      <div data-pita="-0.35">Cek dulu &bull; sebelum sebar &bull; Cek dulu &bull; sebelum sebar &bull; Cek dulu &bull; sebelum sebar &bull; Cek dulu &bull; sebelum sebar &bull;</div>
+      <div class="garis-teks" data-pita="0.35">Baca sumbernya &bull; cari klarifikasinya &bull; Baca sumbernya &bull; cari klarifikasinya &bull; Baca sumbernya &bull; cari klarifikasinya &bull;</div>
+    </div>
+
+    <!-- 5. Angka: dihitung naik saat terlihat -->
+    <section class="bagian angka-wrap">
+      <div class="angka reveal">
+        <b data-angka="{{ s.total if s is defined and s else 0 }}">0</b>
+        <span>klarifikasi tersimpan</span>
+      </div>
+      <div class="angka reveal" style="--i:1">
+        <b data-angka="{{ s.kategori|length if s is defined and s else 0 }}">0</b>
+        <span>topik terpantau</span>
+      </div>
+      <div class="angka reveal" style="--i:2">
+        <b data-angka="1">0</b>
+        <span>sumber resmi: TurnBackHoax</span>
+      </div>
+    </section>
+
+    <!-- 6. Cara kerja: garis merah terisi mengikuti scroll -->
+    <section id="cara-kerja" class="bagian kerja">
+      <div class="kerja-judul">
+        <h2 class="pecah">Cara kerjanya</h2>
+        <p class="lead reveal" style="--i:1">Tiga langkah, tanpa menebak-nebak.</p>
+      </div>
+      <ol class="alur" id="alur">
+        <li class="reveal"><b>Mengumpulkan</b><span>Program mengambil klarifikasi terbaru dari TurnBackHoax.</span></li>
+        <li class="reveal"><b>Merapikan</b><span>Teks dibersihkan, lalu diberi kategori dan kata kunci.</span></li>
+        <li class="reveal"><b>Mencocokkan</b><span>Pesanmu dibandingkan dengan semua klarifikasi memakai skor kemiripan.</span></li>
+      </ol>
+    </section>
+
+    <!-- 7. Tips mengenali hoaks -->
+    <section id="tips" class="bagian">
+      <h2 class="pecah">Ciri pesan yang patut dicurigai</h2>
+      <div class="tips">
+        <div class="tip reveal"><span class="cap-mini">Waspada</span><p>Memakai kalimat "sebarkan sebelum dihapus" atau "forward ke 10 grup".</p></div>
+        <div class="tip reveal" style="--i:1"><span class="cap-mini">Waspada</span><p>Tidak menyebut sumber, tanggal, atau lokasi kejadian dengan jelas.</p></div>
+        <div class="tip reveal" style="--i:2"><span class="cap-mini">Waspada</span><p>Judul membuat panik atau marah, tetapi isinya tidak mendukung.</p></div>
+      </div>
+    </section>
+
+    <!-- 8. Ajakan penutup -->
+    <section class="penutup reveal">
+      <h2 class="pecah">Punya pesan yang bikin ragu?</h2>
+      <a class="tombol" href="/cek">Cek sekarang</a>
+    </section>
+  </main>
+
+  <footer class="kaki">
+    <p>CekHoaks Radar tidak menilai benar atau salah sendiri. Label dan klarifikasi dikutip dari
+      <a href="https://turnbackhoax.id" target="_blank" rel="noopener">TurnBackHoax</a>. Pesan yang tidak ditemukan belum tentu benar.</p>
+    <p>Proyek mata kuliah Aplikasi Web, M. Arrizal Rahman Adi Laksono, Universitas Negeri Yogyakarta.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
